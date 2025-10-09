@@ -3,6 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Lari - RuangLari</title>
+    
+    <!-- PWA Meta Tags -->
+    <!--<meta name="description" content="Aplikasi untuk membuat dan mengelola program latihan lari berdasarkan Jack Daniel's formula">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Program Lari">
+    
+    <!-- PWA Manifest -->
+    <!--<link rel="manifest" href="manifest.json">-->
+    
     <link rel="apple-touch-icon" sizes="57x57" href="favicon/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="favicon/apple-icon-60x60.png">
     <link rel="apple-touch-icon" sizes="72x72" href="favicon/apple-icon-72x72.png">
@@ -22,14 +34,14 @@
     <meta name="theme-color" content="#ffffff">
     <title>Running Program Generator</title><!-- SEO Meta -->
     <title>Program Latihan Lari Gratis | Ruang Lari</title>
-    <meta name="description" content="Buat program latihan lari gratis yang bisa diekspor ke PDF, kalender, dan Strava. Cocok untuk pemula hingga pelari serius.">
+    <meta name="description" content="Buat program latihan lari gratis based on Daniels Running Formula VDOT yang bisa diekspor ke gambar, kalender, dan Strava. Cocok untuk pemula hingga pelari serius.">
     
     <!-- Canonical -->
     <link rel="canonical" href="https://ruanglari.com/freeprogram/" />
     
     <!-- Open Graph (Facebook, WhatsApp) -->
     <meta property="og:title" content="Program Latihan Lari Gratis | Ruang Lari" />
-    <meta property="og:description" content="Buat program latihan lari gratis yang bisa diekspor ke PDF, kalender, dan Strava." />
+    <meta property="og:description" content="Buat program latihan lari gratis based on Daniels Running Formula VDOT yang bisa diekspor ke gambar, kalender, dan Strava. Cocok untuk pemula hingga pelari serius." />
     <meta property="og:url" content="https://ruanglari.com/freeprogram/" />
     <meta property="og:image" content="https://ruanglari.com/wp-content/uploads/2025/09/IUS0823-1.webp" />
     <meta property="og:type" content="website" />
@@ -37,7 +49,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Program Latihan Lari Gratis | Ruang Lari" />
-    <meta name="twitter:description" content="Buat program latihan lari gratis yang bisa diekspor ke PDF, kalender, dan Strava." />
+    <meta name="twitter:description" content="Buat program latihan lari gratis based on Daniels Running Formula VDOT yang bisa diekspor ke gambar, kalender, dan Strava. Cocok untuk pemula hingga pelari serius." />
     <meta name="twitter:image" content="https://ruanglari.com/wp-content/uploads/2025/09/IUS0823-1.webp" />
     <link rel="canonical" href="https://ruanglari.com/freeprogram/" />
     <script type="application/ld+json">
@@ -46,7 +58,7 @@
           "@type": "WebPage",
           "name": "Program Latihan Lari Gratis",
           "url": "https://ruanglari.com/freeprogram/",
-          "description": "Buat program latihan lari gratis yang bisa diekspor ke PDF, kalender, dan Strava. Cocok untuk pemula hingga pelari serius.",
+          "description": "Buat program latihan lari gratis based on Daniels Running Formula VDOT yang bisa diekspor ke gambar, kalender, dan Strava. Cocok untuk pemula hingga pelari serius.",
           "publisher": {
             "@type": "Organization",
             "name": "Ruang Lari",
@@ -71,6 +83,139 @@
         </script>
         
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for mobile calendar */
+        .touch-manipulation {
+            touch-action: manipulation;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Calendar specific mobile optimizations */
+        @media (max-width: 640px) {
+            #calendar {
+                font-size: 0.75rem;
+            }
+            
+            /* Better touch targets */
+            #calendar > div {
+                min-height: 70px;
+                touch-action: manipulation;
+            }
+            
+            /* Mobile calendar cell layout */
+            .cell-title {
+                padding-bottom: 4px;
+                border-bottom: 1px solid #f3f4f6;
+                margin-bottom: 4px !important;
+            }
+            
+            /* Day name styling for mobile */
+            .cell-title span:first-child {
+                font-size: 9px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+            
+            /* Date number styling for mobile */
+            .cell-title span:last-child {
+                font-size: 16px;
+                font-weight: 700;
+                color: #374151;
+            }
+            
+            /* Prevent text selection on touch */
+            #calendar * {
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+            }
+            
+            /* Smooth animations */
+            #calendar > div {
+                transition: all 0.2s ease-in-out;
+            }
+            
+            /* Active state for touch */
+            #calendar > div:active {
+                transform: scale(0.95);
+                background-color: rgba(239, 68, 68, 0.1);
+            }
+            
+            /* Empty cell content area should be clickable */
+            .cell-content {
+                min-height: 20px;
+                cursor: pointer;
+            }
+        }
+        
+        /* Custom scrollbar for mobile */
+        .calendar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .calendar-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 2px;
+        }
+        
+        .calendar-scroll::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 2px;
+        }
+        
+        .calendar-scroll::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+        
+        /* Logo responsive */
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        @media (max-width: 640px) {
+            .logo {
+                height: 32px;
+            }
+        }
+        
+        /* Mobile header and sidebar improvements */
+        @media (max-width: 768px) {
+            /* Ensure mobile header stays on top */
+            .mobile-header {
+                z-index: 60;
+            }
+            
+            /* Sidebar positioning below mobile header */
+            #sidebar {
+                top: 64px; /* Height of mobile header */
+                height: calc(100vh - 64px);
+                z-index: 40;
+            }
+            
+            /* Overlay should be below mobile header but above content */
+            #mobileMenuOverlay {
+                z-index: 35;
+                top: 64px; /* Start below mobile header */
+                height: calc(100vh - 64px);
+            }
+            
+            /* Smooth sidebar animation */
+            #sidebar.sidebar-open {
+                transform: translateX(0);
+            }
+            
+            /* Prevent body scroll when sidebar is open */
+            body.sidebar-open {
+                overflow: hidden;
+            }
+        }
+    </style>
 </head>
 <body class="bg-gray-100">
     <!-- Provided form HTML -->
@@ -281,42 +426,66 @@
         </div>
     </div>
 
+    <!-- Mobile Header -->
+    <div class="mobile-header md:hidden fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-50 px-4 py-3 flex items-center justify-between shadow-sm">
+        <!-- Logo di kiri -->
+        <div class="flex items-center">
+            <a href="https://ruanglari.com">
+                <img src="ruanglari.png" class="h-8 w-auto" alt="RuangLari">
+            </a>
+        </div>
+        
+        <!-- Hamburger Menu di kanan -->
+        <button id="mobileMenuBtn" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" onclick="toggleMobileMenu()">
+            <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="md:hidden fixed inset-0 bg-black bg-opacity-50 z-30 hidden" onclick="closeMobileMenu()"></div>
+
     <!-- 2 Column Layout -->
     <div class="min-h-screen">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
             <!-- Sidebar Kiri -->
-            <aside class="md:col-span-3 lg:col-span-2 bg-white border-r border-gray-200 p-4 md:min-h-screen">
-                <div class="flex items-center space-x-2 mb-4">
+            <aside id="sidebar" class="md:col-span-3 lg:col-span-2 bg-white border-r border-gray-200 p-2 sm:p-4 md:min-h-screen 
+                   fixed md:relative top-16 md:top-0 left-0 h-full w-80 md:w-auto transform -translate-x-full md:translate-x-0 
+                   transition-transform duration-300 ease-in-out z-40 md:z-auto overflow-y-auto pt-4 md:pt-4">
+                <!-- Logo hanya tampil di desktop -->
+                <div class="hidden md:flex items-center space-x-2 mb-4">
                     <a href="https://ruanglari.com"><img src="ruanglari.png"class="logo"></a>
                 </div>
-                <div class="space-y-3">
-                    <button class="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg shadow-sm" onclick="openModal()">Buat Program</button>
-                    <button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow-sm" onclick="openCoachModal()">🧑‍🏫 Buat Program oleh Coach</button>
-                    <button class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg shadow-sm" onclick="openWorkoutPoolModal()">📦 Workout Pool</button>
-                    <button class="w-full bg-white hover:bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300" onclick="resetProgram()">Reset</button>
-                    <!--<button class="w-full bg-white hover:bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300" onclick="renderImageFromProgram()">Export Gambar</button>-->
-                    <button class="w-full bg-white hover:bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300" onclick="openShareModal()">Share Gambar</button>
-                    <!--<button class="w-full bg-white hover:bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300" onclick="exportCalendarPDF()">Export PDF</button>-->
+                <div class="space-y-2 sm:space-y-3">
+                    <button id="programBtn" class="w-full bg-red-500 hover:bg-red-600 active:bg-red-700 text-white font-semibold py-2 px-3 sm:px-4 rounded-lg shadow-sm text-sm sm:text-base touch-manipulation transition-colors" onclick="openModal()">Buat Program</button>
+                    <button class="w-full bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-semibold py-2 px-3 sm:px-4 rounded-lg shadow-sm text-sm sm:text-base touch-manipulation transition-colors" onclick="openWorkoutPoolModal()">📦 List Program Lari</button>
+                    <button class="w-full bg-gray-200 text-gray-500 font-semibold py-2 px-3 sm:px-4 rounded-lg shadow-sm border border-gray-300 cursor-not-allowed text-xs sm:text-sm" disabled title="Coming Soon">🧑Private Coach (Coming Soon)</button>                    
+                    <!-- Hide these buttons on mobile - they will be shown below calendar -->
+                    <button class="hidden md:block w-full bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-semibold py-2 px-3 sm:px-4 rounded-lg shadow-sm border border-gray-300 text-sm sm:text-base touch-manipulation transition-colors" onclick="resetProgram()">Reset</button>
+                    <button class="hidden md:block w-full bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-semibold py-2 px-3 sm:px-4 rounded-lg shadow-sm border border-gray-300 text-sm sm:text-base touch-manipulation transition-colors" onclick="openShareModal()">Share Gambar</button>
                 </div>
-                <div class="mt-6">
-                    <h2 class="text-sm font-semibold text-gray-700 mb-2">Ekspor</h2>
-                    <div class="space-y-2">
-                        <button class="w-full bg-white hover:bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300" onclick="exportICS()">Export .ICS (Google/Apple)</button>
-                        <button class="w-full bg-white hover:bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300" onclick="exportICS('garmin')">Garmin</button>
-                        <button class="w-full bg-white hover:bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300" onclick="exportICS('coros')">Coros</button>
-                        <button class="w-full bg-white hover:bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300" onclick="exportICS('strava')">Strava</button>
+                <div class="hidden md:block mt-4 sm:mt-6">
+                    <h2 class="text-xs sm:text-sm font-semibold text-gray-700 mb-2">Ekspor</h2>
+                    <div class="space-y-1 sm:space-y-2">
+                        <button class="w-full bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-medium py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg shadow-sm border border-gray-300 text-xs sm:text-sm touch-manipulation transition-colors" onclick="exportICS()">📅 Google/Apple</button>
+                        <button class="w-full bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-medium py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg shadow-sm border border-gray-300 text-xs sm:text-sm touch-manipulation transition-colors" onclick="exportICS('garmin')">⌚ Garmin</button>
+                        <button class="w-full bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-medium py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg shadow-sm border border-gray-300 text-xs sm:text-sm touch-manipulation transition-colors" onclick="exportICS('coros')">🏃 Coros</button>
+                        <button class="w-full bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-medium py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg shadow-sm border border-gray-300 text-xs sm:text-sm touch-manipulation transition-colors" onclick="exportICS('strava')">🔥 Strava</button>
                     </div>
                 </div>
                 <div class="mt-6">
                     <h2 class="text-sm font-semibold text-gray-700 mb-2">Note:</h2>
                     
                         <em class="text-red-500">*Program lari digenerate menggunakan Daniels Running Formula VDOT</em>                        
+                        <a rel="nofollow" target="_blank" href="https://static1.squarespace.com/static/5ee7adf2d2607b6317b264a2/t/646395e31537db2f0c2de367/1684248037207/Jack+Daniels+-+Daniels%27+Running+Formula-Human+Kinetics+%282021%29+reduced.pdf">
+                            <img src="https://images-cdn.ubuy.co.id/67629b35863798168b56e52f-daniels-running-formula-paperback.jpg" alt="Daniels Running Formula VDOT" class="w-auto"></a>    
                     
                 </div>
             </aside>
 
             <!-- Konten Kanan -->
-            <main class="md:col-span-9 lg:col-span-10 p-4">
+            <main class="md:col-span-9 lg:col-span-10 p-2 sm:p-4 pt-16 md:pt-2 sm:pt-4">
                 <section class="relative h-[80vh] overflow-hidden mb-8">
                     <!-- Slideshow container -->
                     <div id="heroSlider" class="absolute inset-0 z-0 w-full h-full">
@@ -331,29 +500,66 @@
                     <!-- Hero Content -->
                     <div class="relative z-20 flex flex-col items-center justify-center h-full text-center px-4">
                       <h1 class="text-white text-4xl md:text-6xl font-bold drop-shadow-lg">Running Program Generator</h1>
-                      <p class="text-white text-lg mt-4 max-w-xl">Buat program latihan lari yang bisa diekspor ke PDF, kalender, dan Strava. Gratis dan fleksibel untuk semua level pelari.</p>
-                      <a href="#generator" class="inline-block mt-6 bg-red-600 text-white px-6 py-3 rounded hover:bg-red-700 transition" onclick="openModal()">Coba Sekarang</a>
+                      <p class="text-white text-lg mt-4 max-w-xl">Buat program latihan lari based on <a rel="nofollow" target="_blank" href="https://static1.squarespace.com/static/5ee7adf2d2607b6317b264a2/t/646395e31537db2f0c2de367/1684248037207/Jack+Daniels+-+Daniels%27+Running+Formula-Human+Kinetics+%282021%29+reduced.pdf">Daniels Running Formula VDOT</a> yang bisa diekspor ke gambar, kalender, dan Strava. Gratis dan fleksibel untuk semua level pelari.</p>
+                      <div class="flex flex-col sm:flex-row gap-3 mt-6">
+                        <a href="#generator" class="inline-block bg-red-600 text-white px-6 py-3 rounded hover:bg-red-700 transition" onclick="openModal()">Coba Sekarang</a>
+                        <a href="#generator" class="inline-block bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700 transition" onclick="openWorkoutPoolModal()">📦 List Program Lari</a>
+                      </div>
                     </div>
                 </section>
                 <!-- Kalender -->
-                <div id="calendarContainer" class="bg-white rounded-lg shadow border border-gray-200 p-4">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center space-x-2">
-                            <button class="px-3 py-1 border rounded hover:bg-gray-50" onclick="calendarPrevMonth()">&larr;</button>
-                            <div id="calendarRange" class="text-sm text-gray-700 font-semibold"></div>
-                            <button class="px-3 py-1 border rounded hover:bg-gray-50" onclick="calendarNextMonth()">&rarr;</button>
+                <div id="calendarContainer" class="bg-white rounded-lg shadow border border-gray-200 p-2 sm:p-4">
+                    <!-- Header Kalender -->
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 space-y-2 sm:space-y-0">
+                        <div class="flex items-center justify-center sm:justify-start space-x-2">
+                            <button class="px-2 py-1 sm:px-3 sm:py-1 border rounded hover:bg-gray-50 text-sm" onclick="calendarPrevMonth()">
+                                <span class="hidden sm:inline">&larr;</span>
+                                <span class="sm:hidden">‹</span>
+                            </button>
+                            <div id="calendarRange" class="text-sm sm:text-base text-gray-700 font-semibold min-w-[120px] text-center"></div>
+                            <button class="px-2 py-1 sm:px-3 sm:py-1 border rounded hover:bg-gray-50 text-sm" onclick="calendarNextMonth()">
+                                <span class="hidden sm:inline">&rarr;</span>
+                                <span class="sm:hidden">›</span>
+                            </button>
                         </div>
-                        <button class="px-3 py-1 border rounded bg-red-50 text-yellow-700 hover:bg-red-100" onclick="openAddActivityModal()">+ Tambah Aktivitas</button>
+                        <button class="px-2 py-1 sm:px-3 sm:py-1 border rounded bg-red-50 text-red-700 hover:bg-red-100 text-xs sm:text-sm" onclick="openAddActivityModal()">
+                            <span class="hidden sm:inline">+ Tambah Aktivitas</span>
+                            <span class="sm:hidden">+ Aktivitas</span>
+                        </button>
                     </div>
-                    <div id="calendar" class="grid grid-cols-7 gap-2"></div>
-                    <div class="grid grid-cols-7 text-center text-xs text-gray-500 mt-2">
-                        <div>Sen</div>
-                        <div>Sel</div>
-                        <div>Rab</div>
-                        <div>Kam</div>
-                        <div>Jum</div>
-                        <div>Sab</div>
-                        <div>Min</div>
+                    
+                    <!-- Header Hari -->
+                    <div class="grid grid-cols-7 text-center text-xs font-medium text-gray-600 mb-2 bg-gray-50 rounded-lg py-2">
+                        <div class="py-1">Sen</div>
+                        <div class="py-1">Sel</div>
+                        <div class="py-1">Rab</div>
+                        <div class="py-1">Kam</div>
+                        <div class="py-1">Jum</div>
+                        <div class="py-1">Sab</div>
+                        <div class="py-1">Min</div>
+                    </div>
+                    
+                    <!-- Grid Kalender -->
+                    <div id="calendar" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+                </div>
+
+                <!-- Mobile Action Buttons - Only visible on mobile -->
+                <div class="md:hidden mt-4 space-y-3">
+                    <!-- Action Buttons Row -->
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button class="flex-1 bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300 text-sm touch-manipulation transition-colors" onclick="resetProgram()">Reset</button>
+                        <button class="flex-1 bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm border border-gray-300 text-sm touch-manipulation transition-colors" onclick="openShareModal()">Share Gambar</button>
+                    </div>
+                    
+                    <!-- Export Buttons Row -->
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-700 mb-2">Ekspor ke:</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-medium py-2 px-3 rounded-lg shadow-sm border border-gray-300 text-xs touch-manipulation transition-colors" onclick="exportICS()">📅 Google/Apple</button>
+                            <button class="bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-medium py-2 px-3 rounded-lg shadow-sm border border-gray-300 text-xs touch-manipulation transition-colors" onclick="exportICS('garmin')">⌚ Garmin</button>
+                            <button class="bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-medium py-2 px-3 rounded-lg shadow-sm border border-gray-300 text-xs touch-manipulation transition-colors" onclick="exportICS('coros')">🏃 Coros</button>
+                            <button class="bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-700 font-medium py-2 px-3 rounded-lg shadow-sm border border-gray-300 text-xs touch-manipulation transition-colors" onclick="exportICS('strava')">🔥 Strava</button>
+                        </div>
                     </div>
                 </div>
 
@@ -375,7 +581,12 @@
 
                 <!-- Output Table -->
                 <div id="output" class="mt-6 p-4 bg-white rounded-lg shadow border border-gray-200 hidden">
-                    <h2 class="text-2xl font-bold mb-4">Jadwal Latihan Lari</h2>
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-bold">Jadwal Latihan Lari</h2>
+                        <button onclick="exportToExcel()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            📊 Export Excel
+                        </button>
+                    </div>
                     <table class="w-full border-collapse border border-gray-300">
                         <thead>
                             <tr class="bg-gray-100">
@@ -436,7 +647,11 @@
                 <div class="font-semibold" id="detailTitle"></div>
                 <div class="text-sm text-gray-700" id="detailEffect"></div>
             </div>
-            <div class="flex justify-end gap-2 p-4 border-t bg-gray-50">
+            <div class="flex justify-between gap-2 p-4 border-t bg-gray-50">
+                <div class="flex gap-2">
+                    <button class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600" onclick="editWorkoutFromDetail()">✏️ Edit</button>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600" onclick="addActivityFromDetail()">➕ Tambah Aktivitas</button>
+                </div>
                 <button class="px-4 py-2 border rounded" onclick="closeDetailModal()">Tutup</button>
             </div>
         </div>
@@ -451,13 +666,19 @@
             </div>
             <div class="p-4 space-y-3">
                 <div>
-                    <label class="block text-sm mb-2">Pilih Minggu:</label>
-                    <select id="weekSelect" class="w-full border rounded px-3 py-2">
-                        <option value="all">Semua Minggu</option>
-                    </select>
+                    <label class="block text-sm mb-3 font-medium">Pilih Minggu untuk Share:</label>
+                    <div class="space-y-2 max-h-48 overflow-y-auto">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" id="weekAll" value="all" class="rounded" checked>
+                            <span class="text-sm">Semua Minggu</span>
+                        </label>
+                        <div id="weekCheckboxes" class="space-y-2 pl-4">
+                            <!-- Week checkboxes will be populated here -->
+                        </div>
+                    </div>
                 </div>
                 <div class="text-sm text-gray-600">
-                    Gambar akan dihasilkan dengan logo Ruang Lari di kanan bawah.
+                    Gambar akan dihasilkan dengan logo Ruang Lari di kanan bawah. Pilih beberapa minggu untuk membuat gambar terpisah.
                 </div>
             </div>
             <div class="flex justify-end gap-2 p-4 border-t bg-gray-50">
@@ -525,7 +746,7 @@
     <div id="workoutPoolModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 hidden">
         <div class="bg-white rounded-lg shadow-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center p-4 border-b">
-                <h3 class="font-semibold text-lg">📦 Workout Pool</h3>
+                <h3 class="font-semibold text-lg">📦 List Program Lari</h3>
                 <button class="text-gray-400 hover:text-gray-600" onclick="closeWorkoutPoolModal()">✕</button>
             </div>
             <div class="p-6">
@@ -569,7 +790,8 @@
         </div>
     </div>
 
-    <script src="program.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="program.js?v=1.1.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </body>
